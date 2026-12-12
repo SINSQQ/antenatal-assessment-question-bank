@@ -296,14 +296,14 @@ PPH تعني ________ ما بعد الولادة.
 
 **Answer: B** — شحوب الملتحمة (conjunctival pallor) = أنيميا.
 
-**3. Why is weight measured during the first ANC visit?**
-لماذا يتم قياس الوزن في أول زيارة؟
+**3. Why is height measured during the first ANC visit?**
+لماذا يتم قياس الطول في أول زيارة؟
 - A) To calculate BMI / لحساب كتلة الجسم
 - B) To give a rough guide to pelvis size / لإعطاء دليل تقريبي لحجم الحوض
 - C) To check growth / لفحص النمو
 - D) For the record only / للسجل فقط
 
-**Answer: B** — في الشيت: قياس الطول (والوزن) لتقدير حجم الحوض وتحديد الوزن الأساسي (baseline). الوزن يُقاس للحصول على وزن أساسي (baseline weight) لمعرفة إذا زاد الوزن بشكل طبيعي؛ والطول يعطي دليلاً تقريبياً لحجم الحوض.
+**Answer: B** — الطول بدون حذاء يُقاس لإعطاء دليل تقريبي لحجم الحوض (to give a rough guide to pelvis size). أما الوزن فيُقاس للحصول على وزن أساسي (baseline weight) لمعرفة إذا كانت زيادة الوزن لاحقاً طبيعية.
 
 **4. Swollen nodes below the jawbone may indicate:**
 العقد المتضخمة أسفل عظم الفك قد تشير إلى:
