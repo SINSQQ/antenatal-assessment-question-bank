@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<title>بنك أسئلة Antenatal Assessment</title>
+<style>
+:root{
+  --bg:#0d1117; --card:#161b22; --card2:#1c2230; --line:#2a3140;
+  --txt:#e6edf3; --dim:#9aa7b4; --accent:#4f9cf9; --accent2:#1f6feb;
+  --ok:#2ea043; --okbg:#0f2d1a; --bad:#f85149; --badbg:#3a1416;
+  --gold:#e3b341;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+  font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+  font-size:17px;line-height:1.55}
+body{padding:0 0 env(safe-area-inset-bottom)}
+.wrap{max-width:680px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:1.35rem;margin:6px 0 4px;line-height:1.35}
+.sub{color:var(--dim);font-size:.9rem;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+.btn{display:block;width:100%;text-align:right;background:var(--card2);color:var(--txt);
+  border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:1rem;
+  font-family:inherit;margin:0 0 10px;cursor:pointer;transition:background .12s,border-color .12s}
+.btn:active{background:#232b3a}
+.btn .t{display:block;font-weight:600}
+.btn .m{display:block;color:var(--dim);font-size:.82rem;margin-top:3px}
+.btn.primary{background:var(--accent2);border-color:var(--accent2);color:#fff;text-align:center;font-weight:600}
+.btn.primary:active{background:#1a5fd0}
+.btn.ghost{background:transparent;text-align:center;color:var(--dim)}
+.row{display:flex;gap:10px}
+.row .btn{margin-bottom:0}
+.topbar{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.icon{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;
+  width:42px;height:42px;font-size:1.1rem;cursor:pointer;flex:0 0 auto}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;
+  font-size:.85rem;color:var(--dim);white-space:nowrap}
+.pill b{color:var(--txt)}
+.grow{flex:1 1 auto;min-width:0}
+.bar{height:7px;background:#212836;border-radius:99px;overflow:hidden;margin:0 0 14px}
+.bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4f9cf9,#39d353);border-radius:99px;transition:width .25s}
+.badge{display:inline-block;font-size:.74rem;letter-spacing:.02em;padding:3px 10px;border-radius:99px;
+  background:#1d2735;color:#8fb8f0;border:1px solid #26374d;margin-bottom:10px}
+.qen{direction:ltr;text-align:left;font-size:1.06rem;font-weight:600;margin:0 0 8px;line-height:1.45}
+.qar{font-size:.98rem;color:#c9d5e1;margin:0 0 4px}
+.opt{display:block;width:100%;text-align:right;background:var(--card2);border:1.5px solid var(--line);
+  border-radius:12px;padding:11px 14px;margin:0 0 9px;color:var(--txt);font-family:inherit;
+  font-size:1rem;cursor:pointer}
+.opt .oe{direction:ltr;text-align:left;display:block;font-size:.98rem}
+.opt .oa{display:block;font-size:.86rem;color:var(--dim);margin-top:2px}
+.opt .k{display:inline-block;min-width:22px;color:var(--gold);font-weight:700;margin-inline-end:6px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.no{border-color:var(--bad);background:var(--badbg)}
+.opt[disabled]{cursor:default;opacity:.95}
+.fb{border-radius:12px;padding:12px 14px;margin:12px 0 0;font-size:.95rem;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--okbg);border:1px solid #1d5c31}
+.fb.bad{background:var(--badbg);border:1px solid #6b2429}
+.fb .hd{font-weight:700;margin-bottom:6px}
+.fb .ans{direction:auto;color:#dbe6f2}
+.fb .ex{color:#b9c6d4;margin-top:6px;font-size:.9rem}
+input[type=text]{width:100%;background:#0f141c;border:1.5px solid var(--line);border-radius:12px;
+  padding:13px 14px;color:var(--txt);font-size:1rem;font-family:inherit;margin:6px 0 10px}
+input[type=text]:focus{outline:none;border-color:var(--accent)}
+.switch{display:flex;align-items:center;justify-content:space-between;background:var(--card);
+  border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px;cursor:pointer}
+.switch .lbl{font-size:.95rem}
+.switch .state{font-size:.85rem;color:var(--dim)}
+.switch.on .state{color:var(--ok);font-weight:600}
+.score-big{font-size:3rem;font-weight:800;text-align:center;margin:6px 0 0;letter-spacing:-1px}
+.score-sub{text-align:center;color:var(--dim);margin:0 0 18px}
+.pline{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #202632}
+.pline:last-child{border-bottom:0}
+.pline .nm{flex:1 1 auto;min-width:0;font-size:.92rem}
+.pline .nm small{display:block;color:var(--dim);font-size:.76rem}
+.pline .sc{font-weight:700;font-variant-numeric:tabular-nums}
+.mini{height:5px;background:#212836;border-radius:99px;overflow:hidden;margin-top:5px}
+.mini > i{display:block;height:100%;background:var(--accent)}
+.hidden{display:none!important}
+.foot{color:#5c6875;font-size:.76rem;text-align:center;margin-top:24px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HOME -->
+  <section id="home">
+    <h1>بنك أسئلة Antenatal Assessment</h1>
+    <p class="sub">تقييم ما قبل الولادة · 103 سؤالاً في 5 أجزاء</p>
+    <div id="partlist"></div>
+    <div class="btn primary" id="startAll">ابدأ كل الأجزاء (103 سؤال)</div>
+    <div class="switch" id="shufToggle">
+      <span class="lbl">خلط الأسئلة</span>
+      <span class="state" id="shufState">مقفول</span>
+    </div>
+    <p class="foot">الأسئلة والأجوبة من المحاضرة كما هي.<br>الأسئلة المقالية القصيرة: جاوب في دماغك ثم اكشف الإجابة وقيّم نفسك.</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="topbar">
+      <button class="icon" id="quit" aria-label="رجوع">✕</button>
+      <div class="grow" style="text-align:center">
+        <div style="font-size:.8rem;color:var(--dim)" id="partName"></div>
+      </div>
+      <div class="pill"><b id="scoreNow">0</b> صح</div>
+    </div>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="pill" dir="ltr" style="display:inline-block;margin-bottom:12px"><b id="qcount">1</b> / <span id="qtotal">1</span></div>
+    <div class="card">
+      <span class="badge" id="qbadge"></span>
+      <p class="qen" id="qen"></p>
+      <p class="qar" id="qar"></p>
+      <div id="answerArea"></div>
+      <div class="fb" id="fb">
+        <div class="hd" id="fbhd"></div>
+        <div class="ans" id="fbans"></div>
+        <div class="ex" id="fbex"></div>
+      </div>
+    </div>
+    <div class="btn primary hidden" id="next">السؤال اللي بعده</div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="hidden">
+    <h1 id="resTitle">النتيجة</h1>
+    <div class="card">
+      <div class="score-big" id="resPct">0%</div>
+      <div class="score-sub" id="resLine"></div>
+      <div id="resParts"></div>
+    </div>
+    <div class="btn primary" id="again">حل تاني</div>
+    <div class="btn ghost" id="toHome">رجوع للرئيسية</div>
+  </section>
+
+</div>
+
+<script>
+const DATA = [{"p":1,"en":"Getting Ready & History","ar":"الاستعداد والتاريخ المرضي","q":[{"n":1,"t":"mcq","q":"What is the FIRST step in getting ready for antenatal care?","qa":"ما هي الخطوة الأولى في الاستعداد لرعاية الحوامل؟","o":[["A","Greeting the woman","الترحيب بالمرأة"],["B","Hand washing","غسل اليدين"],["C","Preparing the tray","تجهيز الصينية"],["D","Checking equipment","فحص الأدوات"]],"a":"B","e":"غسل اليدين أول خطوة قبل أي إجراء (handwashing is the first step)."},{"n":2,"t":"mcq","q":"Which of the following is a personal information question?","qa":"أي مما يلي يُعد سؤالاً من المعلومات الشخصية؟","o":[["A","Blood pressure","ضغط الدم"],["B","Crowding index","مؤشر الازدحام"],["C","Fetal heart rate","معدل ضربات قلب الجنين"],["D","Urine protein","بروتين البول"]],"a":"B","e":"المعلومات الشخصية تشمل الاسم والعنوان والتليفون، والسن والتعليم والحالة الاجتماعية وزواج الأقارب، وظروف السكن ومؤشر الازدحام."},{"n":3,"t":"mcq","q":"Why do we ask about consanguinity?","qa":"لماذا نسأل عن زواج الأقارب؟","o":[["A","It causes anemia","يسبب الأنيميا"],["B","It increases genetic risks","يزيد المخاطر الوراثية"],["C","It affects BP","يؤثر على الضغط"],["D","It is not important","غير مهم"]],"a":"B","e":"زواج الأقارب يزيد فرص الأمراض الوراثية."},{"n":4,"t":"mcq","q":"Asking about previous blood transfusions falls under:","qa":"السؤال عن نقل الدم السابق يندرج تحت:","o":[["A","Personal info","المعلومات الشخصية"],["B","Medical history","التاريخ المرضي"],["C","Family history","التاريخ العائلي"],["D","Obstetric history","التاريخ التوليدي"]],"a":"B","e":"التاريخ المرضي يشمل نقل الدم، الحوادث، التطعيم، الحساسية، الأنيميا، الأمراض المزمنة."},{"n":5,"t":"mcq","q":"Family history of asthma is relevant because:","qa":"التاريخ العائلي للربو مهم لأنه:","o":[["A","It causes hypertension","يسبب ارتفاع ضغط الدم"],["B","It may indicate a genetic predisposition","قد يشير إلى استعداد وراثي"],["C","It affects the baby's weight","يؤثر على وزن الجنين"],["D","It's a routine question","سؤال روتيني"]],"a":"B","e":"التاريخ العائلي يُسأل عنه لاكتشاف الاستعداد الوراثي (DM، ضغط، قلب، تشوهات خلقية، ربو)."},{"n":6,"t":"mcq","q":"A Crowding Index is calculated by:","qa":"يُحسب مؤشر الازدحام عن طريق:","o":[["A","Number of rooms / number of persons","عدد الغرف ÷ عدد الأفراد"],["B","Number of persons / number of rooms","عدد الأفراد ÷ عدد الغرف"],["C","Number of beds / number of windows","عدد الأسرّة ÷ عدد النوافذ"],["D","Age / number of rooms","العمر ÷ عدد الغرف"]],"a":"B","e":"مؤشر الازدحام = عدد الأفراد ÷ عدد الغرف."},{"n":7,"t":"mcq","q":"Which equipment is needed to measure the fetal heart?","qa":"أي الأجهزة يُستخدم لقياس نبض الجنين؟","o":[["A","Stethoscope only","السماعة فقط"],["B","Fetal heart device","جهاز سماع نبض الجنين"],["C","Thermometer","الترمومتر"],["D","Measuring tape","شريط القياس"]],"a":"B","e":"جهاز سماع نبض الجنين (fetal heart device) من أدوات الفحص."},{"n":8,"t":"mcq","q":"Why must the tray and instruments be checked before use?","qa":"لماذا يجب التأكد من الصينية والأدوات قبل الاستخدام؟","o":[["A","To count them","لعدّها"],["B","To make sure everything is sterile and in working order","للتأكد من أنها معقّمة وتعمل بشكل سليم"],["C","To record their price","لتسجيل سعرها"],["D","To clean the room","لتنظيف الغرفة"]],"a":"B","e":"لازم نتأكد إن كل صينية معقّمة (sterile) والأجهزة شغالة."},{"n":9,"t":"tf","q":"Housing condition and crowding index are part of the woman's personal information.","qa":"ظروف السكن ومؤشر الازدحام من المعلومات الشخصية.","a":"true","e":"مذكورة ضمن Personal Info."},{"n":10,"t":"tf","q":"Family history includes chronic diseases of the woman herself such as diabetes and heart disease.","qa":"التاريخ العائلي يشمل الأمراض المزمنة للمرأة نفسها مثل السكر وأمراض القلب.","a":"false","e":"هذه من التاريخ المرضي (Medical history)، أما التاريخ العائلي فخاصة بأفراد الأسرة."},{"n":11,"t":"tf","q":"Measuring instruments should be checked for working order before the examination.","qa":"يجب التأكد من أن الأدوات تعمل بشكل سليم قبل الفحص.","a":"true","e":""},{"n":12,"t":"tf","q":"Tetanus immunization is asked about under personal information.","qa":"يُسأل عن تطعيم التيتانوس ضمن المعلومات الشخصية.","a":"false","e":"التطعيم يُسأل عنه في التاريخ المرضي (Medical history)."},{"n":13,"t":"fill","q":"The first step in getting ready for ANC is ________.","qa":"أول خطوة في الاستعداد لرعاية الحوامل هي ________.","a":"hand washing / غسل اليدين"},{"n":14,"t":"fill","q":"The crowding index is calculated by dividing the number of persons by the number of ________.","qa":"يُحسب مؤشر الازدحام بقسمة عدد الأفراد على عدد ________.","a":"rooms / الغرف"},{"n":15,"t":"fill","q":"Family history is taken mainly to detect ________ predisposition.","qa":"يُؤخذ التاريخ العائلي أساساً لاكتشاف الاستعداد ________.","a":"genetic / الوراثي"},{"n":16,"t":"short","q":"List the equipment needed for the antenatal examination.","qa":"اذكر الأدوات اللازمة لفحص الحامل.","a":"السماعة (stethoscope)، شريط القياس (measuring tape)، الترمومتر (thermometer)، الميزان (scale)، جهاز سماع نبض الجنين (fetal heart device)."},{"n":17,"t":"short","q":"Mention four items asked about in the medical history.","qa":"اذكر أربعة بنود يُسأل عنها في التاريخ المرضي.","a":"نقل الدم (blood transfusion)، الحوادث (accidents)، تطعيم التيتانوس (tetanus immunization)، الحساسية (allergy)، الأنيميا (anemia)، الأمراض المزمنة مثل الدرن والقلب والسكر."},{"n":18,"t":"short","q":"Mention three items of family history that matter in pregnancy.","qa":"اذكر ثلاثة بنود من التاريخ العائلي المهمة في الحمل.","a":"السكر (DM)، ارتفاع ضغط الدم (hypertension)، أمراض القلب (cardiac disease)، التشوهات الخلقية (congenital anomalies)، الربو (asthma)."}]},{"p":2,"en":"Obstetric History & Habits","ar":"التاريخ التوليدي والعادات اليومية","q":[{"n":1,"t":"mcq","q":"Which of the following is a pregnancy hazard?","qa":"أي مما يلي يُعتبر من مخاطر الحمل؟","o":[["A","Sleeping 8 hours","النوم 8 ساعات"],["B","Smoking","التدخين"],["C","Drinking water","شرب الماء"],["D","Walking","المشي"]],"a":"B","e":"التدخين (سلبياً أو إيجابياً) من مخاطر الحمل."},{"n":2,"t":"mcq","q":"Details of previous childbirth include:","qa":"تفاصيل الولادة السابقة تشمل:","o":[["A","Weight of newborn","وزن المولود"],["B","Mother's BP","ضغط الأم"],["C","Father's age","العمر الأب"],["D","Mother's education","تعليم الأم"]],"a":"A","e":"تشمل عدد الولادات، الجنس، الوزن (preterm/LBW)، المولود ميتاً (stillborn)، طريقة الولادة."},{"n":3,"t":"mcq","q":"What does \"PPH\" stand for in postpartum complications?","qa":"ماذا يعني \"PPH\" في مضاعفات ما بعد الولادة؟","o":[["A","Postpartum Hemorrhage","نزيف ما بعد الولادة"],["B","Pre-eclampsia","ما تسمم الحمل السابق"],["C","Placenta Previa","المشيمة المنزاحة"],["D","Pelvic Pain","ألم الحوض"]],"a":"A","e":"PPH = Postpartum Hemorrhage (نزيف ما بعد الولادة)."},{"n":4,"t":"mcq","q":"Asking about \"eating dirt or clay\" is related to:","qa":"السؤال عن \"أكل التراب أو الطين\" يتعلق بـ:","o":[["A","Normal diet","النظام الغذائي الطبيعي"],["B","Pica","ياكل التراب"],["C","Anemia","الأنيميا"],["D","Both B and C","كل من ب وج"]],"a":"D","e":"Pica (أكل التراب) مرتبط بنقص الحديد والأنيميا، وهو خطر على الجنين."},{"n":5,"t":"mcq","q":"Why is it important to ask if the baby was stillborn?","qa":"لماذا من المهم السؤال إن كان الطفل قد وُلد ميتاً؟","o":[["A","To blame the mother","لاتهام الأم"],["B","To identify potential complications in current pregnancy","لتحديد المضاعفات المحتملة في الحمل الحالي"],["C","It's just a routine","مجرد روتيني"],["D","To calculate age","لحساب العمر"]],"a":"B","e":"تاريخ ولادة جنين ميت أو إجهاض سابق يساعد في توقع المضاعفات في الحمل الحالي."},{"n":6,"t":"mcq","q":"Cracked nipples are a complication of:","qa":"تشقق الحلمات هو من مضاعفات:","o":[["A","Pregnancy","الحمل"],["B","Postpartum/Breastfeeding","ما بعد الولادة/الرضاعة"],["C","Labor","المخاض"],["D","Menstruation","الدورة الشهرية"]],"a":"B","e":"مشاكل الرضاعة مثل تشقق الحلمة تُسأل ضمن مضاعفات ما بعد الولادة."},{"n":7,"t":"mcq","q":"Heavy physical labor and walking long distances during pregnancy are:","qa":"العمل البدني الشاق والمشي لمسافات طويلة أثناء الحمل:","o":[["A","Recommended","مُوصى بها"],["B","Considered daily habits that may be harmful","من العادات اليومية التي قد تكون ضارة"],["C","Related to family history","متعلقة بالتاريخ العائلي"],["D","Part of lab tests","جزء من التحاليل"]],"a":"B","e":"تُسأل ضمن العادات اليومية، وقد تكون مجهوداً زائداً على الحامل."},{"n":8,"t":"mcq","q":"Which of the following is asked about under \"exposure to hazards\"?","qa":"أي مما يلي يُسأل عنه تحت \"التعرض للمخاطر\"؟","o":[["A","Number of rooms","عدد الغرف"],["B","Caffeine, tobacco, drugs, violence, OTC medications","الكافيين، التبغ، المخدرات، العنف، الأدوية بدون وصفة"],["C","Blood group","فصيلة الدم"],["D","Hemoglobin level","نسبة الهيموجلوبين"]],"a":"B","e":""},{"n":9,"t":"mcq","q":"Asking \"when did you first feel the baby move?\" is part of:","qa":"سؤال \"متى شعرتِ بحركة الجنين أول مرة؟\" جزء من:","o":[["A","Obstetric history","التاريخ التوليدي"],["B","Present pregnancy assessment","تقييم الحمل الحالي"],["C","Family history","التاريخ العائلي"],["D","Lab studies","التحاليل"]],"a":"B","e":"ضمن تقييم الحمل الحالي: أعراض الحمل، حركة الجنين، مشاعر الحمل."},{"n":10,"t":"mcq","q":"Previous caesarean section is important to know mainly to determine:","qa":"معرفة القيصرية السابقة مهمة أساساً لتحديد:","o":[["A","The baby's sex","جنس الجنين"],["B","The mode of delivery","طريقة الولادة"],["C","The mother's age","عمر الأم"],["D","The number of rooms","عدد الغرف"]],"a":"B","e":"طريقة الولادة السابقة (mode of delivery) أمر حاسم في تخطيط الولادة."},{"n":11,"t":"tf","q":"Pica means eating non-food items such as dirt or clay.","qa":"الـ Pica تعني أكل أشياء غير غذائية مثل التراب أو الطين.","a":"true","e":""},{"n":12,"t":"tf","q":"Adequate sleep and a normal diet are assessed under daily habits.","qa":"النوم الكافي والنظام الغذائي الطبيعي يُقيّمان ضمن العادات اليومية.","a":"true","e":""},{"n":13,"t":"tf","q":"Feelings about the pregnancy are not part of the antenatal assessment.","qa":"مشاعر المرأة تجاه الحمل ليست جزءاً من تقييم ما قبل الولادة.","a":"false","e":"تُسأل عن مشاعرها ومشاعر الزوج (feelings about pregnancy)."},{"n":14,"t":"tf","q":"Caffeine and OTC medications are considered safe and need not be asked about.","qa":"الكافيين والأدوية بدون وصفة آمنة ولا داعي للسؤال عنها.","a":"false","e":"الكافيين والأدوية بدون وصفة والمخدرات والعنف من المخاطر التي يجب السؤال عنها."},{"n":15,"t":"tf","q":"Postpartum contraceptive history is part of the obstetric history.","qa":"تاريخ وسائل منع الحمل بعد الولادة جزء من التاريخ التوليدي.","a":"true","e":""},{"n":16,"t":"fill","q":"The three parts of obstetric history are previous pregnancies, ________ details, and postpartum history.","qa":"أجزاء التاريخ التوليدي الثلاثة هي: الحمل السابق، تفاصيل ________، وتاريخ ما بعد الولادة.","a":"childbirth / الولادة"},{"n":17,"t":"fill","q":"Eating dirt or clay is called ________ and is linked to iron deficiency.","qa":"أكل التراب أو الطين يُسمى ________ ويرتبط بنقص الحديد.","a":"pica"},{"n":18,"t":"fill","q":"PPH stands for postpartum ________.","qa":"PPH تعني ________ ما بعد الولادة.","a":"hemorrhage / نزيف"},{"n":19,"t":"short","q":"List the three components of obstetric history.","qa":"اذكر المكونات الثلاثة للتاريخ التوليدي.","a":"(1) الحمل السابق (previous pregnancies): المدة، النتيجة، تاريخ الإجهاض، المشاكل. (2) تفاصيل الولادة (childbirth details): العدد، الجنس، الوزن، المولود ميتاً، طريقة الولادة. (3) ما بعد الولادة (postpartum): وسائل منع الحمل، المضاعفات مثل PPH، مشاكل الرضاعة."},{"n":20,"t":"short","q":"Mention four hazards a pregnant woman may be exposed to.","qa":"اذكر أربعة مخاطر قد تتعرض لها الحامل.","a":"الكافيين (caffeine)، التبغ (tobacco)، المخدرات (drugs)، العنف (violence)، الأدوية بدون وصفة (OTC medications)، السموم (toxins)، التدخين السلبي."}]},{"p":3,"en":"Physical Exam - Head & Chest","ar":"الفحص السريري: الرأس والصدر","q":[{"n":1,"t":"mcq","q":"If the diastolic BP is > 90 mmHg, what should you check for?","qa":"إذا كان الضغط الانبساطي > 90، ماذا يجب أن تفحص؟","o":[["A","Nausea","غثيان"],["B","Severe headache and blurred vision","صداع شديد وزغللة في الرؤية"],["C","Back pain","ألم في الظهر"],["D","Leg cramps","تشنجات الساق"]],"a":"B","e":"مع ضغط انبساطي > 90 نفحص: صداع، زغللة في الرؤية، وبروتين في البول."},{"n":2,"t":"mcq","q":"Pallor of the conjunctiva may indicate:","qa":"شحوب الملتحمة قد يشير إلى:","o":[["A","Infection","عدوى"],["B","Anemia","أنيميا"],["C","Hypertension","ارتفاع ضغط الدم"],["D","Jaundice","صفراء"]],"a":"B","e":"شحوب الملتحمة (conjunctival pallor) = أنيميا."},{"n":3,"t":"mcq","q":"Why is height measured during the first ANC visit?","qa":"لماذا يتم قياس الطول في أول زيارة؟","o":[["A","To calculate BMI","لحساب كتلة الجسم"],["B","To give a rough guide to pelvis size","لإعطاء دليل تقريبي لحجم الحوض"],["C","To check growth","لفحص النمو"],["D","For the record only","للسجل فقط"]],"a":"B","e":"الطول بدون حذاء يُقاس لإعطاء دليل تقريبي لحجم الحوض (to give a rough guide to pelvis size). أما الوزن فيُقاس للحصول على وزن أساسي (baseline weight) لمعرفة إذا كانت زيادة الوزن لاحقاً طبيعية."},{"n":4,"t":"mcq","q":"Swollen nodes below the jawbone may indicate:","qa":"العقد المتضخمة أسفل عظم الفك قد تشير إلى:","o":[["A","Normal finding","نتيجة طبيعية"],["B","Infection or cancer","عدوى أو سرطان"],["C","Anemia","أنيميا"],["D","Heart disease","مرض في القلب"]],"a":"B","e":"تورم العقد اللمفاوية = عدوى (أو سرطان)."},{"n":5,"t":"mcq","q":"Checking the face for edema is important to detect:","qa":"فحص الوجه للكشف عن الوذمة مهم لاكتشاف:","o":[["A","Anemia","أنيميا"],["B","Preeclampsia (along with BP)","ما قبل تسمم الحمل (مع الضغط)"],["C","Infection","عدوى"],["D","Thyroid issues","مشاكل الغدة"]],"a":"B","e":"وذمة الوجه مع ارتفاع الضغط تنبئ بما قبل تسمم الحمل (preeclampsia)."},{"n":6,"t":"mcq","q":"Which of the following is examined during the chest assessment?","qa":"أي مما يلي يتم فحصه أثناء تقييم الصدر؟","o":[["A","Thyroid","الغدة الدرقية"],["B","Teeth","الأسنان"],["C","Breasts, nipples, and areola","الثديين والحلمات والهالة"],["D","Pelvis","الحوض"]],"a":"C","e":"فحص الصدر يشمل القلب والرئتين، والثديين والحلمات والهالة."},{"n":7,"t":"mcq","q":"A pregnant woman with a diastolic BP of 95 mmHg and protein in urine is most likely to have:","qa":"حامل ضغطها الانبساطي 95 وبه بروتين في البول، الأرجح أنها تعاني من:","o":[["A","Anemia","أنيميا"],["B","Preeclampsia","ما قبل تسمم الحمل"],["C","Diabetes","سكر"],["D","Thyroid disease","مرض الغدة"]],"a":"B","e":"ارتفاع الضغط الانبساطي + بروتين في البول + صداع/زغللة = علامات ما قبل تسمم الحمل."},{"n":8,"t":"mcq","q":"General well-being assessment includes observing:","qa":"تقييم الحالة العامة يشمل ملاحظة:","o":[["A","Urine albumin","ألبومين البول"],["B","Gait, facial expression, cleanliness, and skin","المشية، تعبير الوجه، النظافة، والجلد"],["C","Blood group","فصيلة الدم"],["D","Fetal heart rate","نبض الجنين"]],"a":"B","e":""},{"n":9,"t":"mcq","q":"Measuring weight and height should be done:","qa":"قياس الوزن والطول يجب أن يكون:","o":[["A","With shoes","بالحذاء"],["B","Without shoes","بدون حذاء"],["C","After exercise","بعد المجهود"],["D","Only in the last trimester","في الثلث الأخير فقط"]],"a":"B","e":"بدون حذاء (without shoes)."},{"n":10,"t":"mcq","q":"Blood pressure should be measured while the woman is:","qa":"يُقاس ضغط الدم والمرأة:","o":[["A","Standing","واقفة"],["B","Seated","جالسة"],["C","Lying on her abdomen","نائمة على بطنها"],["D","Walking","تمشي"]],"a":"B","e":"القياس والمرأة جالسة (seated)."},{"n":11,"t":"tf","q":"Checking the hair for lice is part of the head examination.","qa":"فحص الشعر بحثاً عن القمل جزء من فحص الرأس.","a":"true","e":""},{"n":12,"t":"tf","q":"A baseline weight at the first visit helps show whether weight gain later is normal.","qa":"الوزن الأساسي في أول زيارة يساعد في معرفة إذا كان زيادة الوزن لاحقاً طبيعية.","a":"true","e":""},{"n":13,"t":"tf","q":"The thyroid gland is palpated during the neck examination.","qa":"تُجس الغدة الدرقية أثناء فحص الرقية.","a":"true","e":""},{"n":14,"t":"tf","q":"Diastolic BP above 90 mmHg is considered normal in pregnancy.","qa":"الضغط الانبساطي أعلى من 90 يُعد طبيعياً في الحمل.","a":"false","e":"يُعد خطراً (danger) ويستدعي فحص الصداع والزغللة وبروتين البول."},{"n":15,"t":"tf","q":"Redness of the conjunctiva indicates anemia.","qa":"احمرار الملتحمة يشير إلى الأنيميا.","a":"false","e":"الشحوب (pallor) هو الذي يشير إلى الأنيميا، والاحمرار قد يشير لالتهاب."},{"n":16,"t":"fill","q":"Conjunctival pallor is a sign of ________.","qa":"شحوب الملتحمة علامة على ________.","a":"anemia / الأنيميا"},{"n":17,"t":"fill","q":"Swollen lymph nodes below the jawbone suggest ________.","qa":"تضخم العقد اللمفاوية أسفل الفك يوحي بـ ________.","a":"infection (or cancer) / عدوى"},{"n":18,"t":"fill","q":"Measuring height without shoes helps estimate the size of the ________.","qa":"قياس الطول بدون حذاء يساعد في تقدير حجم ________.","a":"pelvis / الحوض"},{"n":19,"t":"fill","q":"When diastolic BP is above 90 mmHg, check the urine for ________.","qa":"عندما يكون الضغط الانبساطي أعلى من 90، افحص البول للكشف عن ________.","a":"protein / البروتين"},{"n":20,"t":"short","q":"Mention the five key points of the physical exam summary in this part.","qa":"اذكر النقاط الخمسة لملخص الفحص في هذا الجزء.","a":"(1) ملاحظة المظهر العام (observe general appearance). (2) قياس الوزن والطول. (3) فحص الضغط (خطر إذا > 90). (4) فحص الرأس والفم. (5) فحص الرقية والثديين."},{"n":21,"t":"short","q":"What four things do you check in the head examination?","qa":"ما الأربعة أشياء التي تفحصها في فحص الرأس؟","a":"الشعر (بحثاً عن القمل lice)، الوجه (شحوب pallor أو وذمة edema)، الملتحمة (شحوب = أنيميا)، الفم والأسنان (mouth/teeth)."}]},{"p":4,"en":"Abdomen & Genitalia","ar":"البطن والأعضاء التناسلية","q":[{"n":1,"t":"mcq","q":"What should be done BEFORE examining the genital area?","qa":"ماذا يجب أن يُعمل قبل فحص منطقة الحوض؟","o":[["A","Ask her to stand","اطلب منها الوقوف"],["B","Touch the inside of the thigh first","المس الجانب الداخلي للفخذ أولاً"],["C","Give her water","أعطها ماء"],["D","Leave the room","اترك الغرفة"]],"a":"B","e":"المس الجانب الداخلي للفخذ أولاً (touch the inside of the thigh first) قبل منطقة الأعضاء التناسلية."},{"n":2,"t":"mcq","q":"How should gloves be removed after the exam?","qa":"كيف يجب خلع القفازات بعد الفحص؟","o":[["A","Pull from fingers","اسحب من الأصابع"],["B","Turn inside out","اقلبها من الداخل للخارج"],["C","Wash and reuse","اغسلها وأعد لاستخدامها"],["D","Leave them on","اتركها"]],"a":"B","e":"تُقلب من الداخل للخارج وتُرمى (turn inside out and discard)."},{"n":3,"t":"mcq","q":"Swelling in the legs during pregnancy can be a sign of:","qa":"تورم الساقين أثناء الحمل قد يكون علامة على:","o":[["A","Normal finding","نتيجة طبيعية"],["B","Edema (requires evaluation)","وذمة تحتاج تقييماً"],["C","Anemia","أنيميا"],["D","Infection","عدوى"]],"a":"B","e":"الوذمة تحتاج تقييماً (edema requires evaluation)، خصوصاً مع علامات أخرى."},{"n":4,"t":"mcq","q":"Examining the perineum is done to check for:","qa":"يتم فحص العجان للبحث عن:","o":[["A","Uterus size","حجم الرحم"],["B","Scars, lesions, or inflammation","ندبات، إصابات أو التهابات"],["C","Breast lumps","كتل الثدي"],["D","Thyroid","الغدة الدرقية"]],"a":"B","e":"العجان يُفحص للبحث عن ندبات (scars) وإصابات والتهابات."},{"n":5,"t":"mcq","q":"Danger signs of pregnancy include all EXCEPT:","qa":"تشمل علامات الخطر للحمل كل ما يلي ما عدا:","o":[["A","Vaginal bleeding","نزيف مهبلي"],["B","Severe headache","صداع شديد"],["C","Mild back pain","ألم خفيف في الظهر"],["D","Convulsions","تشنجات"]],"a":"C","e":"ألم الظهر الخفيف ليس من علامات الخطر المذكورة؛ الخطر: نزيف، تسريب ماء، صداع شديد، زغللة، تورم في طرف واحد، عدم حركة الجنين، تشنجات."},{"n":6,"t":"mcq","q":"Why is it important to share findings with the woman?","qa":"لماذا من المهم مشاركة النتائج مع المرأة؟","o":[["A","To scare her","لإخافتها"],["B","To ensure she understands her condition and cooperation","لضمان فهمها لحالتها وتعاونها"],["C","To pass the time","لقضاء الوقت"],["D","It's not important","غير مهم"]],"a":"B","e":""},{"n":7,"t":"mcq","q":"Varicosities in the legs are:","qa":"الدوالي في الساقين هي:","o":[["A","Dilated veins due to pressure of pregnancy","أوردة متورمة يزيدها ضغط الحمل"],["B","A sign of anemia","علامة على الأنيميا"],["C","A skin infection","عدوى جلدية"],["D","Normal in all pregnancies","طبيعية في كل الحوامل"]],"a":"A","e":"الدوالي = أوردة متورمة يزيدها ضغط الحمل."},{"n":8,"t":"mcq","q":"Checking the palms and nails color is done to detect:","qa":"فحص لون الكفين والأظافر يتم للكشف عن:","o":[["A","Pallor and finger swelling","الشحوب وتورم الأصابع"],["B","Uterus size","حجم الرحم"],["C","Fetal position","وضع الجنين"],["D","Urine sugar","سكر البول"]],"a":"A","e":""},{"n":9,"t":"mcq","q":"After the abdominal examination, the woman should be helped to:","qa":"بعد فحص البطن، يجب مساعدة المرأة على:","o":[["A","Walk immediately","المشي فوراً"],["B","Get down from the table","النزول من الطاولة"],["C","Eat","الأكل"],["D","Take medication","تناول الدواء"]],"a":"B","e":"تغطية البطن المكشوف (drape) ومساعدتها على النزول من الطاولة."},{"n":10,"t":"mcq","q":"Separation of the labia during genital examination is done to check for:","qa":"فصل الشفرين أثناء فحص الأعضاء التناسلية يتم للبحث عن:","o":[["A","Swelling, ulcers, fistulas","تورم، قرح، نواسير"],["B","Uterine contractions","انقباضات الرحم"],["C","Fetal heart rate","نبض الجنين"],["D","Hemoglobin level","نسبة الهيموجلوبين"]],"a":"A","e":""},{"n":11,"t":"mcq","q":"Unequal leg length or dilated veins on the legs should be:","qa":"اختلاف طول الساقين أو الأوردة المتوسعة بها يجب أن:","o":[["A","Be ignored","تُتجاهل"],["B","Be examined and recorded","تُفحص وتُسجّل"],["C","Be treated only after delivery","تُعالج بعد الولادة فقط"],["D","Be checked only if she complains","تُفحص فقط لو اشتكت"]],"a":"B","e":"تُفحص الساقين من حيث الشكل، اختلاف الطول، الوذمة فوق القصبة/الكاحل، والأوردة المتوسعة."},{"n":12,"t":"tf","q":"Privacy during the genital examination means explaining the procedure and keeping the woman covered.","qa":"الخصوصية في فحص الأعضاء التناسلية تعني شرح الإجراء وتغطية المرأة.","a":"true","e":""},{"n":13,"t":"tf","q":"Equipment should be returned and cleaned after the examination.","qa":"يجب إعادة الأدوات وتنظيفها بعد الفحص.","a":"true","e":""},{"n":14,"t":"tf","q":"Mild back pain is a danger sign that needs immediate hospital referral.","qa":"ألم الظهر الخفيف من علامات الخطر التي تحتاج إحالة فورية للمستشفى.","a":"false","e":"من علامات الخطر: النزيف، تسريب الماء، الصداع الشديد، الزغللة، التشنجات."},{"n":15,"t":"tf","q":"Findings and the woman's reaction should be recorded after the examination.","qa":"يجب تسجيل النتائج ورد فعل المرأة بعد الفحص.","a":"true","e":""},{"n":16,"t":"tf","q":"The abdominal examination includes assessment of uterus size.","qa":"فحص البطن يشمل تقييم حجم الرحم.","a":"true","e":""},{"n":17,"t":"fill","q":"Gloves are removed by turning them ________ out.","qa":"تُخلع القفازات بقلبها من ________ للخارج.","a":"inside / الداخل"},{"n":18,"t":"fill","q":"Dilated veins in the legs during pregnancy are called ________.","qa":"الأوردة المتوسعة في الساقين أثناء الحمل تُسمى ________.","a":"varicosities / الدوالي"},{"n":19,"t":"fill","q":"Before touching the genital area, touch the inside of the ________ first.","qa":"قبل لمس منطقة الأعضاء التناسلية، المس الجانب الداخلي من ________ أولاً.","a":"thigh / الفخذ"},{"n":20,"t":"short","q":"Mention five danger signs of pregnancy.","qa":"اذكر خمس علامات خطر في الحمل.","a":"نزيف مهبلي (vaginal bleeding)، تسريب ماء (fluid leak)، صداع شديد (severe headache)، زغللة في الرؤية (blurred vision)، تورم في طرف واحد (one-sided swelling)، عدم حركة الجنين (no fetal movement)، تشنجات (convulsions)."},{"n":21,"t":"short","q":"List the post-examination care steps.","qa":"اذكر خطوات الرعاية بعد الفحص.","a":"تغطية البطن المكشوف ومساعدة المرأة على النزول من الطاولة؛ خلع القفازات بقلبها من الداخل وتُرمى؛ إعادة الأدوات وتنظيفها؛ مشاركة النتائج مع المرأة وتسجيل النتائج ورد الفعل."}]},{"p":5,"en":"Lab Studies & Tests","ar":"التحاليل والفحوصات","q":[{"n":1,"t":"mcq","q":"If a pregnant woman's Hemoglobin is less than 7 g/dl, what should you do?","qa":"إذا كانت نسبة الهيموجلوبين أقل من 7، ماذا يجب أن تفعل؟","o":[["A","Ignore","تجاهل"],["B","Give iron pills","إعطاء حبوب حديد"],["C","Refer her to hospital","إحالتها للمستشفى"],["D","Do nothing","لا شيء"]],"a":"C","e":"Hb أقل من 7 = أنيميا شديدة جداً، إحالة للمستشفى فوراً."},{"n":2,"t":"mcq","q":"Urine analysis during pregnancy checks for:","qa":"تحليل البول أثناء الحمل يفحص عن:","o":[["A","Sugar and albumin","السكر والألبومين"],["B","Blood group","فصيلة الدم"],["C","Hemoglobin","الهيموجلوبين"],["D","Rubella","الحصبة الألمانية"]],"a":"A","e":"تحليل البول للكشف عن السكر والألبومين (سكر والزلال)."},{"n":3,"t":"mcq","q":"If the woman is Rh-negative, what is she a candidate for?","qa":"إذا كانت المرأة سالبة Rh، فما هي مرشحة له؟","o":[["A","Iron pills","إعطاء حبوب الحديد"],["B","Anti-D immune globulin","الجلوبيولين المناعي ضد D"],["C","Antibiotics","مضادات حيوية"],["D","Ultrasound only","الموجات فوق الصوتية فقط"]],"a":"B","e":"لتفادي تكوّن أجسام مضادة تهاجم الجنين، تُعطى Anti-D immune globulin."},{"n":4,"t":"mcq","q":"Amniocentesis is done to check for:","qa":"يُجرى بزل السلى للتحقق من:","o":[["A","Blood sugar","سكر الدم"],["B","Chromosome information","معلومات الكروموسومات"],["C","Uterus size","حجم الرحم"],["D","Anemia","الأنيميا"]],"a":"B","e":"بزل السلى (amniocentesis) لفحص معلومات الكروموسومات."},{"n":5,"t":"mcq","q":"When is the swab for Group B streptococcus usually taken?","qa":"متى تؤخذ مسحة البكتيريا العقدية (Group B strep) عادةً؟","o":[["A","12-15 weeks","الأسبوع 12-15"],["B","24-28 weeks","الأسبوع 24-28"],["C","35-37 weeks","الأسبوع 35-37"],["D","After birth","بعد الولادة"]],"a":"C","e":"الأسبوع 35-37."},{"n":6,"t":"mcq","q":"The test for diabetes in pregnancy is done around:","qa":"اختبار السكري في الحمل يُجرى في حدود:","o":[["A","4-8 weeks","الأسبوع 4-8"],["B","24-28 weeks","الأسبوع 24-28"],["C","35-37 weeks","الأسبوع 35-37"],["D","At birth","عند الولادة"]],"a":"B","e":"فحص السكري (24-28 أسبوع)."},{"n":7,"t":"mcq","q":"A hemoglobin of 8 g/dl in a pregnant woman should be managed by:","qa":"هيموجلوبين 8 في حامل يُعالج بـ:","o":[["A","Referral to hospital immediately","إحالة فورية للمستشفى"],["B","Iron and folate","الحديد والفوليك"],["C","Blood transfusion","نقل دم"],["D","No action","لا شيء"]],"a":"B","e":"الهيموجلوبين بين 7 و11: حديد وفوليك؛ أقل من 7: إحالة للمستشفى."},{"n":8,"t":"mcq","q":"How long should the reagent strip be left in the urine sample before comparing colors?","qa":"كم تنتظر بعد غمس شريط الكاشف في عينة البول قبل مقارنة اللون؟","o":[["A","5-10 seconds","5-10 ثانية"],["B","30-60 seconds","30-60 ثانية"],["C","5 minutes","5 دقائق"],["D","15 minutes","15 دقيقة"]],"a":"B","e":"30-60 ثانية."},{"n":9,"t":"mcq","q":"Serum alpha-fetoprotein is done to detect:","qa":"يُجرى فحص بروتين الجنين ألفا للكشف عن:","o":[["A","Birth defects","عيوب خلقية"],["B","Uterine size","حجم الرحم"],["C","Placenta position","موضع المشيمة"],["D","Fetal heart rate","نبض الجنين"]],"a":"A","e":"للكشف عن عيوب خلقية (birth defects)."},{"n":10,"t":"mcq","q":"Non-stress test is done to assess:","qa":"اختبار عدم الإجهاد (non-stress test) يُجرى لتقييم:","o":[["A","Fetal heart rate","نبض الجنين"],["B","Blood sugar","سكر الدم"],["C","Urine albumin","ألبومين البول"],["D","Uterus size","حجم الرحم"]],"a":"A","e":""},{"n":11,"t":"mcq","q":"Which of the following is an OPTIONAL test in antenatal care?","qa":"أي مما يلي يُعد فحصاً اختيارياً في رعاية الحمل؟","o":[["A","Urine analysis","تحليل البول"],["B","Blood group and Rh","فصيلة الدم و Rh"],["C","Ultrasound","الموجات فوق الصوتية"],["D","Hemoglobin","الهيموجلوبين"]],"a":"C","e":"الفحوصات الاختيارية: بزل السلى، ألفا فيتوبروتين، الموجات فوق الصوتية، non-stress test."},{"n":12,"t":"tf","q":"A hemoglobin of 6 g/dl can be managed with iron tablets at home.","qa":"هيموجلوبين 6 يمكن علاجه بحبوب الحديد في المنزل.","a":"false","e":"أقل من 7 يستدعي الإحالة للمستشفى."},{"n":13,"t":"tf","q":"Anti-D immune globulin is given to Rh-negative women.","qa":"يُعطى الجلوبيولين المناعي Anti-D للنساء سالبات Rh.","a":"true","e":""},{"n":14,"t":"tf","q":"Amniocentesis gives information about the baby's chromosomes.","qa":"بزل السلى يعطي معلومات عن كروموسومات الجنين.","a":"true","e":""},{"n":15,"t":"tf","q":"Urine analysis in pregnancy tests for hemoglobin level.","qa":"تحليل البول في الحمل يقيس نسبة الهيموجلوبين.","a":"false","e":"تحليل البول للسكر والألبومين؛ الهيموجلوبين يُقاس من الدم."},{"n":16,"t":"tf","q":"Ultrasound can show the baby, placenta, and uterus.","qa":"الموجات فوق الصوتية تُظهر الجنين والمشيمة والرحم.","a":"true","e":""},{"n":17,"t":"tf","q":"The urine reagent strip should be compared with a color guide, then the result recorded.","qa":"يجب مقارنة شريط البول بدليل الألوان ثم تسجيل النتيجة.","a":"true","e":""},{"n":18,"t":"fill","q":"A pregnant woman with Hb less than ________ g/dl should be referred to hospital.","qa":"الحامل التي نسبة الهيموجلوبين أقل من ________ يجب إحالتها للمستشفى.","a":"7"},{"n":19,"t":"fill","q":"Rh-negative women receive ________ immune globulin.","qa":"النساء سالبات Rh يتلقين الجلوبيولين المناعي ________.","a":"Anti-D"},{"n":20,"t":"fill","q":"Group B streptococcus swab is taken at ________ weeks.","qa":"مسحة Group B strep تؤخذ في الأسبوع ________.","a":"35-37"},{"n":21,"t":"fill","q":"Amniocentesis means taking a sample of ________ fluid.","qa":"بزل السلى يعني أخذ عينة من سائل ________.","a":"amniotic / السلى (الأمنيوتيك)"},{"n":22,"t":"short","q":"Classify the antenatal tests into routine and optional, with examples.","qa":"قسّم فحوصات الحمل إلى روتينية واختيارية مع أمثلة.","a":"روتينية (Routine): تحليل البول (سكر وألبومين)، الهيموجلوبين، فصيلة الدم وRh، فحص السكري (24-28 أسبوع)، الأمراض المنقولة جنسياً، اختبار الدرن الجلدي، مسحة Group B strep (35-37 أسبوع). اختيارية (Optional): بزل السلى، ألفا فيتوبروتين، الموجات فوق الصوتية، non-stress test."},{"n":23,"t":"short","q":"A woman is Rh-negative. Explain the management and why.","qa":"امرأة سالبة Rh. اشرح خطة التعامل ولماذا.","a":"تُعطى Anti-D immune globulin، لأن جسمها قد يكوّن أجساماً مضادة ضد دم الجنين الموجب، فتُعطى الحقنة لحماية الجنين من هذه الأجسام."}]}];
+const TYPE_LABEL = {mcq:'اختيار من متعدد', tf:'صح أو خطأ', fill:'أكمل الفراغ', short:'مقالي قصير'};
+const TYPE_EN = {mcq:'MCQ', tf:'True / False', fill:'Fill in the blank', short:'Short answer'};
+
+const state = {part:null, queue:[], i:0, correct:0, answered:false, shuffle:false, perPart:{}};
+const $ = id => document.getElementById(id);
+
+// ---------- home ----------
+function renderHome(){
+  const box = $('partlist');
+  box.innerHTML = '';
+  DATA.forEach(p => {
+    const b = document.createElement('button');
+    b.className = 'btn';
+    b.innerHTML = '<span class="t">الجزء ' + p.p + ' — ' + p.ar + '</span>' +
+                  '<span class="m">' + p.en + ' · ' + p.q.length + ' سؤال</span>';
+    b.onclick = () => startPart(p.p);
+    box.appendChild(b);
+  });
+}
+$('shufToggle').onclick = () => {
+  state.shuffle = !state.shuffle;
+  $('shufToggle').classList.toggle('on', state.shuffle);
+  $('shufState').textContent = state.shuffle ? 'مفعّل' : 'مقفول';
+};
+$('startAll').onclick = () => startPart('all');
+
+// ---------- start ----------
+function shuffleArr(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+function startPart(partId){
+  let queue = [];
+  if(partId === 'all'){
+    DATA.forEach(p => p.q.forEach(q => queue.push({p:p.p, par:p.ar, q})));
+  } else {
+    const p = DATA.find(x => x.p === partId);
+    p.q.forEach(q => queue.push({p:p.p, par:p.ar, q}));
+  }
+  if(state.shuffle) shuffleArr(queue);
+  state.part = partId;
+  state.queue = queue;
+  state.i = 0; state.correct = 0; state.answered = false;
+  state.perPart = {};
+  $('partName').textContent = partId === 'all' ? 'كل الأجزاء' : ('الجزء ' + partId);
+  $('qtotal').textContent = queue.length;
+  show('quiz');
+  renderQ();
+}
+
+function show(which){
+  ['home','quiz','result'].forEach(s => $(s).classList.toggle('hidden', s !== which));
+  window.scrollTo(0,0);
+}
+
+// ---------- question ----------
+function renderQ(){
+  const item = state.queue[state.i];
+  const q = item.q;
+  state.answered = false;
+  $('scoreNow').textContent = state.correct;
+  $('qcount').textContent = state.i + 1;
+  $('prog').style.width = ((state.i) / state.queue.length * 100) + '%';
+  $('qbadge').textContent = TYPE_LABEL[q.t] + ' · ' + TYPE_EN[q.t];
+  $('qen').textContent = q.q;
+  $('qar').textContent = q.qa;
+  $('fb').className = 'fb';
+  $('fbhd').textContent = ''; $('fbans').textContent = ''; $('fbex').textContent = '';
+  $('next').classList.add('hidden');
+  const area = $('answerArea');
+  area.innerHTML = '';
+
+  if(q.t === 'mcq'){
+    q.o.forEach(o => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.innerHTML = '<span class="oe"><span class="k">' + o[0] + ')</span>' + esc(o[1]) + '</span>' +
+                    (o[2] ? '<span class="oa">' + esc(o[2]) + '</span>' : '');
+      b.onclick = () => answerMcq(b, o[0], q);
+      area.appendChild(b);
+    });
+  } else if(q.t === 'tf'){
+    [['true','صح ✅'],['false','خطأ ❌']].forEach(([val,label]) => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.style.textAlign = 'center';
+      b.innerHTML = '<span class="oe" style="text-align:center">' + label + '</span>';
+      b.onclick = () => answerTf(b, val, q);
+      area.appendChild(b);
+    });
+  } else if(q.t === 'fill'){
+    const inp = document.createElement('input');
+    inp.type = 'text'; inp.id = 'fillIn'; inp.placeholder = 'اكتب الكلمة الناقصة';
+    inp.autocomplete = 'off'; inp.autocapitalize = 'off'; inp.spellcheck = false;
+    area.appendChild(inp);
+    const row = document.createElement('div');
+    row.className = 'row';
+    const chk = document.createElement('button');
+    chk.className = 'btn primary'; chk.textContent = 'تحقق';
+    chk.onclick = () => answerFill(q, false);
+    const rev = document.createElement('button');
+    rev.className = 'btn'; rev.textContent = 'شوف الإجابة';
+    rev.onclick = () => answerFill(q, true);
+    row.appendChild(chk); row.appendChild(rev);
+    area.appendChild(row);
+    inp.addEventListener('keydown', e => { if(e.key === 'Enter') answerFill(q, false); });
+  } else {
+    const rev = document.createElement('button');
+    rev.className = 'btn primary'; rev.textContent = 'اكشف الإجابة';
+    rev.onclick = () => {
+      rev.classList.add('hidden');
+      $('fb').className = 'fb show';
+      $('fbhd').textContent = 'الإجابة النموذجية';
+      $('fbans').textContent = q.a;
+      const row = document.createElement('div');
+      row.className = 'row'; row.style.marginTop = '10px';
+      const yes = document.createElement('button');
+      yes.className = 'btn primary'; yes.textContent = 'كنت جاوبت صح ✅';
+      yes.onclick = () => selfGrade(true);
+      const no = document.createElement('button');
+      no.className = 'btn'; no.textContent = 'لأ ❌';
+      no.onclick = () => selfGrade(false);
+      row.appendChild(yes); row.appendChild(no);
+      area.appendChild(row);
+    };
+    area.appendChild(rev);
+  }
+}
+
+function esc(s){ return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+function norm(s){
+  return String(s).toLowerCase()
+    .replace(/[\u064B-\u0652\u0640]/g,'')
+    .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+    .replace(/[٠-٩]/g, d => String(d.charCodeAt(0)-0x0660))
+    .replace(/[^\w\u0600-\u06FF ]+/g,' ')
+    .replace(/\s+/g,' ').trim();
+}
+
+function fillAccept(q){
+  const raw = q.a;
+  const out = [];
+  raw.split('/').forEach(part => {
+    part = part.trim();
+    if(!part) return;
+    out.push(part);
+    const m = part.match(/^(.*?)\s*\(([^)]*)\)\s*$/);
+    if(m){
+      out.push(m[1].trim());
+      m[2].split(/\bor\b|،|,/).forEach(x => { if(x.trim()) out.push(x.trim()); });
+    }
+  });
+  return out.filter(Boolean);
+}
+
+function answerText(q){
+  if(q.t === 'mcq'){
+    const o = q.o.find(x => x[0] === q.a);
+    if(o) return q.a + ') ' + o[1] + (o[2] ? ' / ' + o[2] : '');
+    return q.a;
+  }
+  if(q.t === 'tf') return q.a === 'true' ? 'صح (True)' : 'خطأ (False)';
+  return q.a;
+}
+
+function markAnswer(correct, q){
+  state.answered = true;
+  const item = state.queue[state.i];
+  if(!state.perPart[item.p]) state.perPart[item.p] = {ar:item.par, en:'', ok:0, n:0};
+  state.perPart[item.p].n++;
+  if(correct){ state.correct++; state.perPart[item.p].ok++; }
+  $('scoreNow').textContent = state.correct;
+  $('fb').className = 'fb show ' + (correct ? 'good' : 'bad');
+  $('fbhd').textContent = correct ? 'صح ✅' : 'غلط ❌';
+  $('fbans').textContent = 'الإجابة الصحيحة: ' + answerText(q);
+  $('fbex').textContent = q.e ? ('ليه: ' + q.e) : '';
+  $('prog').style.width = ((state.i + 1) / state.queue.length * 100) + '%';
+  $('next').classList.remove('hidden');
+  $('next').textContent = (state.i === state.queue.length - 1) ? 'شوف النتيجة' : 'السؤال اللي بعده';
+}
+
+function answerMcq(btn, key, q){
+  if(state.answered) return;
+  document.querySelectorAll('#answerArea .opt').forEach(b => {
+    b.disabled = true;
+    const k = b.querySelector('.k').textContent.replace(')','');
+    if(k === q.a) b.classList.add('ok');
+  });
+  if(key !== q.a) btn.classList.add('no');
+  markAnswer(key === q.a, q);
+}
+
+function answerTf(btn, val, q){
+  if(state.answered) return;
+  document.querySelectorAll('#answerArea .opt').forEach(b => b.disabled = true);
+  const ok = (val === q.a);
+  btn.classList.add(ok ? 'ok' : 'no');
+  if(!ok){
+    document.querySelectorAll('#answerArea .opt').forEach(b => {
+      const isTrue = b.textContent.indexOf('صح') !== -1;
+      if((q.a === 'true' && isTrue) || (q.a === 'false' && !isTrue)) b.classList.add('ok');
+    });
+  }
+  markAnswer(ok, q);
+}
+
+function answerFill(q, reveal){
+  if(state.answered) return;
+  const inp = $('fillIn');
+  const val = inp ? inp.value : '';
+  let ok = false;
+  if(!reveal && val.trim()){
+    const nv = norm(val);
+    ok = fillAccept(q).some(a => {
+      const na = norm(a);
+      if(!na) return false;
+      if(na === nv) return true;
+      if(na.length >= 3 && nv.length >= 3 && (na.indexOf(nv) !== -1 || nv.indexOf(na) !== -1)) return true;
+      return false;
+    });
+  }
+  if(inp) inp.disabled = true;
+  document.querySelectorAll('#answerArea .btn').forEach(b => b.disabled = true);
+  markAnswer(ok, q);
+  if(reveal && !ok) $('fbhd').textContent = 'شوفت الإجابة ❌';
+}
+
+function selfGrade(ok){
+  const q = state.queue[state.i].q;
+  document.querySelectorAll('#answerArea .btn').forEach(b => b.disabled = true);
+  markAnswer(ok, q);
+}
+
+$('next').onclick = () => {
+  if(state.i < state.queue.length - 1){ state.i++; renderQ(); window.scrollTo(0,0); }
+  else showResult();
+};
+
+$('quit').onclick = () => { show('home'); };
+$('again').onclick = () => startPart(state.part);
+$('toHome').onclick = () => show('home');
+
+function showResult(){
+  const total = state.queue.length;
+  const pct = total ? Math.round(state.correct / total * 100) : 0;
+  $('resPct').textContent = pct + '%';
+  $('resLine').textContent = state.correct + ' صح من ' + total;
+  const box = $('resParts');
+  box.innerHTML = '';
+  const keys = Object.keys(state.perPart).sort((a,b) => a - b);
+  keys.forEach(k => {
+    const pp = state.perPart[k];
+    const line = document.createElement('div');
+    line.className = 'pline';
+    const p = DATA.find(x => x.p === +k);
+    const pctP = pp.n ? Math.round(pp.ok / pp.n * 100) : 0;
+    line.innerHTML = '<div class="nm">الجزء ' + k + ' — ' + (p ? p.ar : '') +
+      '<small>' + pp.ok + '/' + pp.n + '</small>' +
+      '<div class="mini"><i style="width:' + pctP + '%"></i></div></div>' +
+      '<div class="sc">' + pctP + '%</div>';
+    box.appendChild(line);
+  });
+  if(state.part === 'all' && keys.length){
+    const all = document.createElement('div');
+    all.className = 'pline';
+    all.innerHTML = '<div class="nm"><b>الإجمالي</b></div><div class="sc">' + state.correct + '/' + total + '</div>';
+    box.appendChild(all);
+  }
+  show('result');
+}
+
+renderHome();
+</script>
+</body>
+</html>
